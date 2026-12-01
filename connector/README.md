@@ -28,7 +28,7 @@ https://connector.stooges.ai/mcp
 ## What you need
 
 - A Stooges account on any plan: Open Mic, Headliner, Studio or BYOK. Plans are at [stooges.ai](https://stooges.ai/#pricing).
-- To start a new saved Scene from your app: Google Drive connected in your Stooges account. Improv rounds need no storage.
+- To start a new saved Scene from your app: storage connected in your Stooges account, either Google Drive or a GitHub repository (Account, then Storage). It is the same storage the website uses. Improv rounds need no storage.
 - An AI app that supports remote MCP servers with OAuth sign-in.
 
 ## Set it up
@@ -115,7 +115,7 @@ An app that asks for no permission at all gets `stooges:read` only. Anything tha
 
 ## Tools
 
-In Stooges, rounds live in **Scenes**, and Scenes live in **Productions**. The tool names and arguments say "take" where the app says "Scene".
+In Stooges, work is organised as **Production → Act → Scene**: a Scene is one conversation, and rounds live in Scenes. A new Scene from your app goes into the Production's newest Act (or "Act 1" if there is none). The tool names and arguments say "take" where the app says "Scene".
 
 | Tool | What it does | Permission |
 | --- | --- | --- |
@@ -138,7 +138,8 @@ In Stooges, rounds live in **Scenes**, and Scenes live in **Productions**. The t
 - **Start.** `stooges_start_round` returns a round id within seconds. The round itself runs for about 2 to 15 minutes: the lead drafts, the reviewers critique, and the lead revises.
 - **Check back.** Your app reads the round with `stooges_get_round`. While it runs, you see the seats so far; when it finishes, you get the lead's final answer and each reviewer's points.
 - **Receipts.** Every result starts with a one-line receipt that identifies the round. Your app uses it to continue the Scene or to check which round it is reading.
-- **Continue.** A follow-up in the same Scene builds on its latest round. One round runs in a Scene at a time.
+- **Continue.** A follow-up in the same Scene builds on its latest round.
+- **More than one at a time.** One round runs at a time in a Scene. Rounds in different Scenes (in the same Act, another Act or another Production) can run at the same time. If two new Scenes are started in the same Production at the same instant, the second is asked to retry after a few seconds. One Improv round runs at a time per account.
 - **The council doesn't see your chat.** It sees the question and the material your app sends with it.
 - **Web search is off unless you ask.** On the Stooges website the council can search the web by default. From your app, ask for search when a question needs current information. Search adds to the round's usage.
 - **Cowbell.** Sets how often reviewers speak, from 1 (Silent) to 5 (Aggressive). Your plan may limit it; the result says so when it does.
@@ -176,7 +177,8 @@ Remove the connector in your AI app's settings. Your Productions, Scenes and pre
 
 | What you see | What to do |
 | --- | --- |
-| A new Scene is refused because Google Drive is not connected | Connect Google Drive in your Stooges account (the result includes the link), or run an Improv round |
+| A new Scene is refused because storage is not connected | Connect your storage in your Stooges account: Google Drive, or GitHub if your account stores its work in a GitHub repository. The result names which one and includes the link. Or run an Improv round |
+| A feature says it is not available with GitHub storage yet | That feature works only with Google Drive storage for now. Your Productions and Scenes are unaffected |
 | A Stooge is not available on your plan | Ask your app to list the cast; it shows the Stooges your plan includes |
 | A round is still running | Rounds take up to about 15 minutes. Ask your app to check again |
 | A round is already running in this Scene | Wait for it to finish, then send the follow-up |
